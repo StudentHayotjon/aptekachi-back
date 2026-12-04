@@ -14,6 +14,7 @@ import { cors } from "./middleware/cors.middleware";
 import { ReqType, ResType } from "./types/express.types";
 import { errorHandler } from "./middleware/error.middleware";
 import { startDoseJobs } from "./jobs/dose-scheduler.job";
+import { prisma } from "./config/prisma.client";
 
 const app = express();
 app.use(cors);
@@ -22,6 +23,17 @@ app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 
 app.get("/health", (req: ReqType, res: ResType) => {
     res.status(200).json({ success: true, message: "OK" });
+});
+
+// Bazaga ham so'rov yuboradi — tashqi ping (cron-job.org) shu yo'lga qo'yilsa, Supabase bepul loyihasi
+// faolsizlik sababli to'xtatilmaydi; baza javob bermasa 503 qaytadi va monitoring buni ko'radi
+app.get("/health/db", async (req: ReqType, res: ResType) => {
+    try {
+        await prisma.$queryRaw`SELECT 1`;
+        res.status(200).json({ success: true, message: "OK" });
+    } catch {
+        res.status(503).json({ success: false, message: "Baza javob bermayapti" });
+    }
 });
 
 app.use("/api/v1/auth", authRouter);
