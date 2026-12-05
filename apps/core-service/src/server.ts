@@ -10,6 +10,7 @@ import { doseRouter } from "./routes/dose.routes";
 import { interactionRouter } from "./routes/interaction.routes";
 import { familyRouter } from "./routes/family.routes";
 import { adminRouter } from "./routes/admin.routes";
+import { reportRouter } from "./routes/report.routes";
 import { cors } from "./middleware/cors.middleware";
 import { ReqType, ResType } from "./types/express.types";
 import { errorHandler } from "./middleware/error.middleware";
@@ -44,6 +45,7 @@ app.use("/api/v1/doses", doseRouter);
 app.use("/api/v1/interactions", interactionRouter);
 app.use("/api/v1/family", familyRouter);
 app.use("/api/v1/admin", adminRouter);
+app.use("/api/v1/reports", reportRouter);
 // Kelajakdagi modullar shu yerga qo'shiladi:
 // app.use("/api/v1/notifications", notificationRouter);
 app.use(errorHandler);
